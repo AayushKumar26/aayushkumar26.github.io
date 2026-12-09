@@ -187,6 +187,7 @@
     border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:6px;padding:4px 10px;transition:background-color .2s,color .2s}
   .row-links a:hover,.row-links a:focus-visible{background:var(--accent);color:var(--bg)}
   .row-links svg{width:14px;height:14px}
+  .tags + .row-links{margin-top:12px}
   .subhead{font-family:var(--display);font-size:1.1875rem;font-weight:600;margin:36px 0 12px;color:var(--ink)}
   .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
   .stat{display:flex;flex-direction:column;gap:2px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:10px;
@@ -682,7 +683,7 @@
             <li>Automated code generation from these documents, so non-technical users can review migrated rules before rollout.</li>
             <li>Cut a translation system's average latency by <b>38%</b> by evaluating competing LLMs.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>JavaScript</span><span>REST APIs</span><span>LLM evaluation</span></span></span>
+          <span class="tags" aria-label="Technologies"><span>REST APIs</span><span>Code generation</span><span>LLM evaluation</span></span></span>
           <span class="y">May – Jul 2026</span>
         </div></li>
       </ul>
@@ -697,7 +698,7 @@
             <li>Contribute security fixes to the CUPS printing stack in C, reviewed by upstream maintainers.</li>
             <li><b>10+ pull requests merged</b>, resolving <b>7ASecurity</b> audit findings including memory-safety bugs; one fix was backported to the stable release.</li>
           </ul>
-          <span class="row-links"><a href="https://github.com/search?q=is%3Apr+author%3AAayushKumar26+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4M13 4l-2 2 2 2"/></svg>Merged pull requests</a><a href="https://openprinting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>OpenPrinting</a></span></span>
+          <span class="tags" aria-label="Technologies"><span>CUPS</span><span>Security audits</span><span>Memory safety</span></span><span class="row-links"><a href="https://github.com/search?q=is%3Apr+author%3AAayushKumar26+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4M13 4l-2 2 2 2"/></svg>Merged pull requests</a><a href="https://openprinting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>OpenPrinting</a></span></span>
           <span class="y">Jul 2026 – <span class="now">Present</span></span>
         </div></li>
       </ul>
@@ -711,7 +712,8 @@
           <ul class="pts">
             <li>Building a kernel-level layer for multi-core x86 that reserves a chosen CPU core by intercepting every interrupt and core-management operation aimed at it, for security isolation of sensitive workloads.</li>
             <li>Identified the single hardware chokepoint where these operations converge; now building the logic to detect and block them.</li>
-          </ul></span>
+          </ul>
+          <span class="tags" aria-label="Technologies"><span>Linux kernel</span><span>x86 APIC</span><span>Interrupt handling</span></span></span>
           <span class="y">Jul 2026 – <span class="now">Present</span></span>
         </div></li>
       </ul>
@@ -726,103 +728,103 @@
         <button type="button" data-f="ml" aria-pressed="false">ML &amp; Data Science <span>4</span></button>
       </div>
       <ul class="rows">
-        <li id="numa" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Memory_Migration_CS614" target="_blank" rel="noopener">
-          <span><span class="t">NUMA Page Migration Optimization</span><span class="org">Linux Kernel Programming · Prof. Debadatta Mishra</span>
+        <li id="numa" class="item" data-cat="systems"><div class="row">
+          <span><span class="t">NUMA Page Migration Optimization</span><span class="org">Linux Kernel Programming · <a href="https://www.cse.iitk.ac.in/users/deba/" target="_blank" rel="noopener">Prof. Debadatta Mishra</a></span>
           <ul class="pts">
             <li>Profiled all 5 stages of Linux 6.1.4 NUMA page migration on x86_64 and ARM64.</li>
             <li>Batched IPIs on x86_64 (<b>1.67×</b> faster) and built ROCM, a copy-first PTE swap, on ARM64 (<b>2.6×</b> less stall).</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>C</span><span>Linux kernel</span><span>x86_64</span><span>ARM64</span></span></span>
-          <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="mpi" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Parallel_Computing_CS633" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>Linux kernel</span><span>Memory management</span><span>x86_64 / ARM64</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/Memory_Migration_CS614" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Jan – Apr 2026</span>
+        </div></li>
+        <li id="mpi" class="item" data-cat="systems"><div class="row">
           <span><span class="t">Parallel Computing on Distributed Systems</span><span class="org">Prof. Preeti Malakar</span>
           <ul class="pts">
             <li>Deadlock-free MPI pipelines with odd-even scheduling, scaled to <b>96 processes</b> on PARAM Rudra.</li>
             <li>3D stencil halo exchange with about 95% communication–computation overlap.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>C</span><span>MPI</span><span>HPC</span></span></span>
-          <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="gemos" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Operating_Systems_CS330" target="_blank" rel="noopener">
-          <span><span class="t">Operating System Design</span><span class="org">gemOS · Prof. Debadatta Mishra</span>
+          <span class="tags" aria-label="Technologies"><span>MPI</span><span>HPC</span><span>Distributed computing</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/Parallel_Computing_CS633" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Jan – Apr 2026</span>
+        </div></li>
+        <li id="gemos" class="item" data-cat="systems"><div class="row">
+          <span><span class="t">Operating System Design</span><span class="org">gemOS · <a href="https://www.cse.iitk.ac.in/users/deba/" target="_blank" rel="noopener">Prof. Debadatta Mishra</a></span>
           <ul class="pts">
             <li>x86 kernel modules: round-robin scheduler, 13+ system calls and exception handling.</li>
             <li>Virtual memory with 4-level page tables, on-demand mmap and copy-on-write fork.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>C</span><span>x86</span></span></span>
-          <span class="y">Aug – Nov 2025</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="networks" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Computer_Networks_CS425" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>Virtual memory</span><span>Scheduling</span><span>System calls</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/Operating_Systems_CS330" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Aug – Nov 2025</span>
+        </div></li>
+        <li id="networks" class="item" data-cat="systems"><div class="row">
           <span><span class="t">Network Protocol &amp; CRC Simulator</span><span class="org">Computer Networks · Prof. Amitangshu Pal</span>
           <ul class="pts">
             <li>C++ CRC engine with bit-level error injection, plus Dijkstra and Bellman-Ford routing.</li>
             <li>UDP client-server over raw sockets, studying IP fragmentation in Wireshark.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>C++</span><span>Python</span><span>sockets</span><span>Wireshark</span></span></span>
-          <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="mips" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/CS220_Mini_MIPS" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>Socket programming</span><span>Routing algorithms</span><span>Wireshark</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/Computer_Networks_CS425" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Jan – Apr 2026</span>
+        </div></li>
+        <li id="mips" class="item" data-cat="systems"><div class="row">
           <span><span class="t">IITK Mini-MIPS</span><span class="org">Computer Organisation · Prof. Debapriya Basu Roy</span>
           <ul class="pts">
             <li>32-bit single-cycle MIPS processor in Verilog with 70+ instructions, running on a PYNQ-Z2 FPGA.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>Verilog HDL</span><span>Xilinx Vivado</span><span>FPGA</span></span></span>
-          <span class="y">Mar – Apr 2025</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="lostify" class="item" data-cat="dev"><a class="row" href="https://github.com/CS253-Group-6/Lostify" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>Verilog HDL</span><span>FPGA</span><span>Computer architecture</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/CS220_Mini_MIPS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Mar – Apr 2025</span>
+        </div></li>
+        <li id="lostify" class="item" data-cat="dev"><div class="row">
           <span><span class="t">Lostify</span><span class="org">Software Development &amp; Operations · Prof. Indranil Saha</span>
           <ul class="pts">
             <li>Flutter lost-and-found app for the IIT Kanpur campus, with a Flask backend, Firebase chat and push notifications.</li>
             <li>Built in a 10-member Agile team with automated testing and Azure CI/CD.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>Flutter</span><span>Flask</span><span>Firebase</span><span>Azure</span></span></span>
-          <span class="y">Jan – Apr 2025</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="library" class="item" data-cat="dev"><a class="row" href="https://github.com/AayushKumar26/CS253_LMS" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>Flutter</span><span>Firebase</span><span>Azure CI/CD</span></span><span class="row-links"><a href="https://github.com/CS253-Group-6/Lostify" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Jan – Apr 2025</span>
+        </div></li>
+        <li id="library" class="item" data-cat="dev"><div class="row">
           <span><span class="t">Library Management System</span><span class="org">Prof. Indranil Saha</span>
           <ul class="pts">
             <li>C++ system with role-based access for students, faculty and librarians (8-class hierarchy).</li>
             <li>Book renting, real-time fines and reservations, saved across sessions with file I/O.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>C++</span></span></span>
-          <span class="y">Feb – Mar 2025</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="puf" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/CS771_Course_Project" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>C++</span><span>OOP</span><span>File I/O</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/CS253_LMS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Feb – Mar 2025</span>
+        </div></li>
+        <li id="puf" class="item" data-cat="ml"><div class="row">
           <span><span class="t">Modeling Attack on XOR-Arbiter PUFs</span><span class="org">Intro to Machine Learning · Prof. Purushottam Kar</span>
           <ul class="pts">
             <li>Reconstructed all 256 delay parameters of a 2-XOR Arbiter PUF with <b>99.99%+</b> accuracy in 0.11&nbsp;ms.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>Python</span><span>NumPy</span></span></span>
-          <span class="y">Aug – Nov 2025</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="cyclegan" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/CycleGans_SnT_Project" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>Linear algebra</span><span>ML security</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/CS771_Course_Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Aug – Nov 2025</span>
+        </div></li>
+        <li id="cyclegan" class="item" data-cat="ml"><div class="row">
           <span><span class="t">CycleGANs: Translating Images</span><span class="org">Summer Project · IITK Consulting Group</span>
           <ul class="pts">
             <li>Trained a Pix2Pix model on 2,500 paired images to generate realistic building facades.</li>
             <li>Fine-tuned CycleGAN for summer-to-winter image translation without paired data.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>Python</span><span>Pix2Pix</span><span>CycleGAN</span></span></span>
-          <span class="y">May – Jul 2024</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="econometrics" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/Quantitative_Finance_Empirical_Asset_Pricing" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>GANs</span><span>CycleGAN</span><span>Computer vision</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/CycleGans_SnT_Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">May – Jul 2024</span>
+        </div></li>
+        <li id="econometrics" class="item" data-cat="ml"><div class="row">
           <span><span class="t">Quantitative Finance &amp; Empirical Asset Pricing</span><span class="org">Financial Econometrics · Prof. Wasim Ahmad</span>
           <ul class="pts">
             <li>Modelled 25 years of daily BSE Sensex and NSE data with GARCH(1,1), confirming volatility clustering and fat tails.</li>
             <li>Built a Value, Size and Momentum factor-investing framework; Value led with a <b>0.81</b> Sharpe ratio.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>Python</span><span>GARCH</span><span>Fama-French</span><span>VECM</span></span></span>
-          <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="forecasting" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/Stamatics_Project" target="_blank" rel="noopener">
+          <span class="tags" aria-label="Technologies"><span>GARCH</span><span>Fama-French</span><span>Time series</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/Quantitative_Finance_Empirical_Asset_Pricing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">Jan – Apr 2026</span>
+        </div></li>
+        <li id="forecasting" class="item" data-cat="ml"><div class="row">
           <span><span class="t">Time-Series Sales Forecasting</span><span class="org">Stamatics Project · IIT Kanpur</span>
           <ul class="pts">
             <li>Forecast 13 years of sales data with ARIMA and GARCH models at a 95% confidence interval.</li>
             <li>Selected models by AIC/BIC and validated them with rolling-window backtests.</li>
           </ul>
-          <span class="tags" aria-label="Technologies"><span>Python</span><span>ARIMA</span><span>GARCH</span></span></span>
-          <span class="y">May – Jul 2024</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
+          <span class="tags" aria-label="Technologies"><span>ARIMA</span><span>GARCH</span><span>Backtesting</span></span><span class="row-links"><a href="https://github.com/AayushKumar26/Stamatics_Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></span></span>
+          <span class="y">May – Jul 2024</span>
+        </div></li>
       </ul>
     </section>
 
