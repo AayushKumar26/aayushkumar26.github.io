@@ -131,6 +131,27 @@
 
   /* deep links land each item just below the top (and below the sticky header on phones) */
   /* the page-level scroll-padding already leaves room above every target, including under the phone header */
+  .pfilter{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
+  .pfilter button{font:inherit;font-size:.9375rem;font-weight:500;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:color .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+  .pfilter button span{font-size:.8125rem;font-variant-numeric:tabular-nums;opacity:.75}
+  .pfilter button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+  .pfilter button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+  .pfilter button[aria-pressed="true"] span{opacity:.85}
+  @media (max-width:1100px){
+    .pfilter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+    .pfilter::-webkit-scrollbar{display:none}
+    .pfilter button{flex:none;font-size:.875rem;padding:6px 12px}
+  }
+  @media (max-width:560px){
+    .pfilter{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}
+    .pfilter button{justify-content:center;padding:8px 10px}
+  }
+  .pfilter button{white-space:nowrap}
+  @media (max-width:360px){ .pfilter button{font-size:.8125rem;padding:8px 6px} .pfilter button span{display:none} }
+  .rows > li.f-out{display:none}
+  .rows > li.f-in{animation:fIn .45s var(--ease)}
+  @keyframes fIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ .rows > li.f-in{animation:none} }
   .item.flash > .row{animation:flash 1.6s var(--ease)}
   @keyframes flash{0%,35%{background:var(--hover-bg);box-shadow:inset 0 0 0 1px var(--hover-line)}100%{background:transparent;box-shadow:none}}
   /* rows */
@@ -627,11 +648,13 @@
       <div class="about-body">
         <p>I've worked in industry as a <a href="#oracle">Software Engineering Intern at Oracle</a>, where I built the policy-document generator for migrating business rules from Oracle RightNow to Oracle Fusion Service, and cut a translation system's average latency by 38%. I also contribute to <a href="#openprinting">OpenPrinting</a>, a Linux Foundation project, where 10+ of my security fixes have been merged upstream.</p>
         <p>On the systems side, I optimised <a href="#numa">NUMA page migration</a> in the Linux kernel (1.67× faster on x86_64), wrote <a href="#mpi">MPI programs</a> that scale to 96 processes, and I'm now working on a <a href="#core-reservation">research project</a> on reserving CPU cores by intercepting interrupts.</p>
-        <p>I also build applications: <a href="#lostify">Lostify</a>, a lost-and-found app for the IIT Kanpur campus, a <a href="#library">library management system</a> in C++, and smaller projects in <a href="#puf">machine learning</a> and <a href="#networks">computer networks</a>.</p>
+        <p>I also build applications: <a href="#lostify">Lostify</a>, a lost-and-found app for the IIT Kanpur campus, a <a href="#library">library management system</a> in C++, and a <a href="#networks">network protocol simulator</a>.</p>
+        <p>In machine learning, I built a <a href="#puf">modelling attack</a> that predicts XOR-Arbiter PUFs with 99.99%+ accuracy, trained <a href="#cyclegan">GANs</a> for image-to-image translation, and built <a href="#forecasting">time-series forecasting</a> and <a href="#econometrics">financial econometrics</a> models.</p>
       </div>
       <dl class="skills">
         <dt>Languages</dt><dd>C · C++ · Python · JavaScript · Bash</dd>
-        <dt>Tools</dt><dd>Linux · MPI · Git · GDB · Make · Flask · Flutter · Firebase · NumPy · Pandas · SQLite</dd>
+        <dt>Tools</dt><dd>Linux · MPI · Git · GDB · Make · Flask · Flutter · Firebase · SQLite</dd>
+        <dt>ML &amp; data</dt><dd>PyTorch · TensorFlow · scikit-learn · statsmodels · NumPy · Pandas</dd>
       </dl>
     </section>
 
@@ -696,8 +719,14 @@
 
     <section id="projects" class="fade">
       <h2>Projects</h2>
+      <div class="pfilter" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All <span>11</span></button>
+        <button type="button" data-f="systems" aria-pressed="false">Systems <span>5</span></button>
+        <button type="button" data-f="dev" aria-pressed="false">Software Engineering <span>2</span></button>
+        <button type="button" data-f="ml" aria-pressed="false">ML &amp; Data Science <span>4</span></button>
+      </div>
       <ul class="rows">
-        <li id="numa" class="item"><a class="row" href="https://github.com/AayushKumar26/Memory_Migration_CS614" target="_blank" rel="noopener">
+        <li id="numa" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Memory_Migration_CS614" target="_blank" rel="noopener">
           <span><span class="t">NUMA Page Migration Optimization</span><span class="org">Linux Kernel Programming · Prof. Debadatta Mishra</span>
           <ul class="pts">
             <li>Profiled all 5 stages of Linux 6.1.4 NUMA page migration on x86_64 and ARM64.</li>
@@ -706,7 +735,7 @@
           <span class="tags" aria-label="Technologies"><span>C</span><span>Linux kernel</span><span>x86_64</span><span>ARM64</span></span></span>
           <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
-        <li id="mpi" class="item"><a class="row" href="https://github.com/AayushKumar26/Parallel_Computing_CS633" target="_blank" rel="noopener">
+        <li id="mpi" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Parallel_Computing_CS633" target="_blank" rel="noopener">
           <span><span class="t">Parallel Computing on Distributed Systems</span><span class="org">Prof. Preeti Malakar</span>
           <ul class="pts">
             <li>Deadlock-free MPI pipelines with odd-even scheduling, scaled to <b>96 processes</b> on PARAM Rudra.</li>
@@ -715,7 +744,7 @@
           <span class="tags" aria-label="Technologies"><span>C</span><span>MPI</span><span>HPC</span></span></span>
           <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
-        <li id="gemos" class="item"><a class="row" href="https://github.com/AayushKumar26/Operating_Systems_CS330" target="_blank" rel="noopener">
+        <li id="gemos" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Operating_Systems_CS330" target="_blank" rel="noopener">
           <span><span class="t">Operating System Design</span><span class="org">gemOS · Prof. Debadatta Mishra</span>
           <ul class="pts">
             <li>x86 kernel modules: round-robin scheduler, 13+ system calls and exception handling.</li>
@@ -724,7 +753,7 @@
           <span class="tags" aria-label="Technologies"><span>C</span><span>x86</span></span></span>
           <span class="y">Aug – Nov 2025</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
-        <li id="networks" class="item"><a class="row" href="https://github.com/AayushKumar26/Computer_Networks_CS425" target="_blank" rel="noopener">
+        <li id="networks" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/Computer_Networks_CS425" target="_blank" rel="noopener">
           <span><span class="t">Network Protocol &amp; CRC Simulator</span><span class="org">Computer Networks · Prof. Amitangshu Pal</span>
           <ul class="pts">
             <li>C++ CRC engine with bit-level error injection, plus Dijkstra and Bellman-Ford routing.</li>
@@ -733,15 +762,7 @@
           <span class="tags" aria-label="Technologies"><span>C++</span><span>Python</span><span>sockets</span><span>Wireshark</span></span></span>
           <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
-        <li id="puf" class="item"><a class="row" href="https://github.com/AayushKumar26/CS771_Course_Project" target="_blank" rel="noopener">
-          <span><span class="t">Modeling Attack on XOR-Arbiter PUFs</span><span class="org">Intro to Machine Learning · Prof. Purushottam Kar</span>
-          <ul class="pts">
-            <li>Reconstructed all 256 delay parameters of a 2-XOR Arbiter PUF with <b>99.99%+</b> accuracy in 0.11&nbsp;ms.</li>
-          </ul>
-          <span class="tags" aria-label="Technologies"><span>Python</span><span>NumPy</span></span></span>
-          <span class="y">Aug – Nov 2025</span><span class="arr" aria-hidden="true">↗</span>
-        </a></li>
-        <li id="mips" class="item"><a class="row" href="https://github.com/AayushKumar26/CS220_Mini_MIPS" target="_blank" rel="noopener">
+        <li id="mips" class="item" data-cat="systems"><a class="row" href="https://github.com/AayushKumar26/CS220_Mini_MIPS" target="_blank" rel="noopener">
           <span><span class="t">IITK Mini-MIPS</span><span class="org">Computer Organisation · Prof. Debapriya Basu Roy</span>
           <ul class="pts">
             <li>32-bit single-cycle MIPS processor in Verilog with 70+ instructions, running on a PYNQ-Z2 FPGA.</li>
@@ -749,7 +770,7 @@
           <span class="tags" aria-label="Technologies"><span>Verilog HDL</span><span>Xilinx Vivado</span><span>FPGA</span></span></span>
           <span class="y">Mar – Apr 2025</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
-        <li id="lostify" class="item"><a class="row" href="https://github.com/CS253-Group-6/Lostify" target="_blank" rel="noopener">
+        <li id="lostify" class="item" data-cat="dev"><a class="row" href="https://github.com/CS253-Group-6/Lostify" target="_blank" rel="noopener">
           <span><span class="t">Lostify</span><span class="org">Software Development &amp; Operations · Prof. Indranil Saha</span>
           <ul class="pts">
             <li>Flutter lost-and-found app for the IIT Kanpur campus, with a Flask backend, Firebase chat and push notifications.</li>
@@ -758,7 +779,7 @@
           <span class="tags" aria-label="Technologies"><span>Flutter</span><span>Flask</span><span>Firebase</span><span>Azure</span></span></span>
           <span class="y">Jan – Apr 2025</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
-        <li id="library" class="item"><a class="row" href="https://github.com/AayushKumar26/CS253_LMS" target="_blank" rel="noopener">
+        <li id="library" class="item" data-cat="dev"><a class="row" href="https://github.com/AayushKumar26/CS253_LMS" target="_blank" rel="noopener">
           <span><span class="t">Library Management System</span><span class="org">Prof. Indranil Saha</span>
           <ul class="pts">
             <li>C++ system with role-based access for students, faculty and librarians (8-class hierarchy).</li>
@@ -766,6 +787,41 @@
           </ul>
           <span class="tags" aria-label="Technologies"><span>C++</span></span></span>
           <span class="y">Feb – Mar 2025</span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+        <li id="puf" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/CS771_Course_Project" target="_blank" rel="noopener">
+          <span><span class="t">Modeling Attack on XOR-Arbiter PUFs</span><span class="org">Intro to Machine Learning · Prof. Purushottam Kar</span>
+          <ul class="pts">
+            <li>Reconstructed all 256 delay parameters of a 2-XOR Arbiter PUF with <b>99.99%+</b> accuracy in 0.11&nbsp;ms.</li>
+          </ul>
+          <span class="tags" aria-label="Technologies"><span>Python</span><span>NumPy</span></span></span>
+          <span class="y">Aug – Nov 2025</span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+        <li id="cyclegan" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/CycleGans_SnT_Project" target="_blank" rel="noopener">
+          <span><span class="t">CycleGANs: Translating Images</span><span class="org">Summer Project · IITK Consulting Group</span>
+          <ul class="pts">
+            <li>Trained a Pix2Pix model on 2,500 paired images to generate realistic building facades.</li>
+            <li>Fine-tuned CycleGAN for summer-to-winter image translation without paired data.</li>
+          </ul>
+          <span class="tags" aria-label="Technologies"><span>Python</span><span>Pix2Pix</span><span>CycleGAN</span></span></span>
+          <span class="y">May – Jul 2024</span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+        <li id="econometrics" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/Quantitative_Finance_Empirical_Asset_Pricing" target="_blank" rel="noopener">
+          <span><span class="t">Quantitative Finance &amp; Empirical Asset Pricing</span><span class="org">Financial Econometrics · Prof. Wasim Ahmad</span>
+          <ul class="pts">
+            <li>Modelled 25 years of daily BSE Sensex and NSE data with GARCH(1,1), confirming volatility clustering and fat tails.</li>
+            <li>Built a Value, Size and Momentum factor-investing framework; Value led with a <b>0.81</b> Sharpe ratio.</li>
+          </ul>
+          <span class="tags" aria-label="Technologies"><span>Python</span><span>GARCH</span><span>Fama-French</span><span>VECM</span></span></span>
+          <span class="y">Jan – Apr 2026</span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+        <li id="forecasting" class="item" data-cat="ml"><a class="row" href="https://github.com/AayushKumar26/Stamatics_Project" target="_blank" rel="noopener">
+          <span><span class="t">Time-Series Sales Forecasting</span><span class="org">Stamatics Project · IIT Kanpur</span>
+          <ul class="pts">
+            <li>Forecast 13 years of sales data with ARIMA and GARCH models at a 95% confidence interval.</li>
+            <li>Selected models by AIC/BIC and validated them with rolling-window backtests.</li>
+          </ul>
+          <span class="tags" aria-label="Technologies"><span>Python</span><span>ARIMA</span><span>GARCH</span></span></span>
+          <span class="y">May – Jul 2024</span><span class="arr" aria-hidden="true">↗</span>
         </a></li>
       </ul>
     </section>
@@ -999,6 +1055,20 @@
   setTheme('dark');
   themeBtn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
+
+  // ---- project filter ----
+  const pf = document.querySelector('.pfilter');
+  const projItems = [...document.querySelectorAll('#projects .rows > li')];
+  function applyFilter(f){
+    pf.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    projItems.forEach(li => {
+      const show = f === 'all' || li.dataset.cat === f;
+      const was = !li.classList.contains('f-out');
+      li.classList.toggle('f-out', !show);
+      if (show && !was){ li.classList.remove('f-in'); void li.offsetWidth; li.classList.add('f-in'); }
+    });
+  }
+  if (pf) pf.addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyFilter(b.dataset.f); });
   // ---- every in-page link scrolls to its exact item ----
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -1007,6 +1077,7 @@
     const target = id && document.getElementById(id);
     if (!target || a.closest('#landing')) return;
     e.preventDefault();
+    if (target.classList.contains('f-out')) applyFilter('all');
     target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
     pinned = target.closest('main > section') || target;
     if (target.classList.contains('item')){
