@@ -169,11 +169,13 @@
   a.row:hover .d,a.row:focus-visible .d,a.row:hover .meta,a.row:focus-visible .meta,
   a.row:hover .y,a.row:focus-visible .y{color:var(--ink)}
   /* when one row is hovered, the others step back a little so the selected one stands out */
-  .rows:has(.row:hover) .row:not(:hover){opacity:.55}
-  div.row:hover{background:var(--hover-bg);transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--hover-line),0 8px 24px rgba(0,0,0,.12)}
-  div.row:hover::before{opacity:1;transform:none}
-  div.row:hover .t{color:var(--hover-ink)}
-  div.row:hover .d,div.row:hover .meta,div.row:hover .y,div.row:hover .org,div.row:hover .pts{color:var(--ink)}
+  @media (hover:hover) and (pointer:fine){
+    .rows:has(.row:hover) .row:not(:hover){opacity:.55}
+    div.row:hover{background:var(--hover-bg);transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--hover-line),0 8px 24px rgba(0,0,0,.12)}
+    div.row:hover::before{opacity:1;transform:none}
+    div.row:hover .t{color:var(--hover-ink)}
+    div.row:hover .d,div.row:hover .meta,div.row:hover .y,div.row:hover .org,div.row:hover .pts{color:var(--ink)}
+  }
   .row .org{display:block;font-size:.9375rem;color:var(--muted);margin-top:3px}
   .row .org b{color:var(--ink);font-weight:500}
   .row .org a{color:var(--accent);text-decoration:none;font-weight:500}
@@ -231,7 +233,7 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--line) 85%,transparent)}
   .tags span{font-size:.8125rem;font-weight:500;line-height:1;color:var(--accent);background:var(--accent-soft);
     border-radius:6px;padding:6px 9px;letter-spacing:.01em}
-  .row:hover .tags span{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+  @media (hover:hover) and (pointer:fine){ .row:hover .tags span{background:color-mix(in srgb,var(--accent) 18%,transparent)} }
   .row .y{position:absolute;top:27px;right:14px;font-size:.9375rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
   a.row .y{right:42px}
   a.row .t{padding-right:170px}
@@ -545,6 +547,12 @@
   /* ---- third colour: warm amber (complement of the blue), used only to mean "ongoing / now" ---- */
   .now{color:var(--warm)}
   .status i{background:var(--warm);box-shadow:0 0 0 3px color-mix(in srgb,var(--warm) 22%,transparent)}
+  /* touch screens: no hover, so every card is shown fully bright and nothing dims after a tap */
+  @media (hover:none), (pointer:coarse){
+    .pts{color:var(--ink)}
+    .row .t{color:var(--hover-ink)}
+    .row{-webkit-tap-highlight-color:transparent}
+  }
 </style>
 </head>
 <body>
