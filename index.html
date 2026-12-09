@@ -196,6 +196,7 @@
   .ach{list-style:none}
   .ach li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:1.0625rem;line-height:1.6}
   .ach li:first-child{border-top:1px solid var(--line)}
+  .beyond .sub{display:block;color:var(--muted);font-size:.9875rem;line-height:1.6;margin-top:3px}
   .ach .y{color:var(--muted);font-size:.9375rem;white-space:nowrap;font-variant-numeric:tabular-nums}
   .ach a{color:var(--accent)}
   .skills{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:1rem;line-height:1.7}
@@ -365,6 +366,7 @@
   .l-enter:hover svg{transform:translateY(2px)}
   .l-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;
     align-items:center;gap:10px;font-size:.8125rem;color:#7D8696;letter-spacing:.08em;text-transform:uppercase}
+  @media (max-height:560px){ .l-cue{display:none} }
   .l-cue-in{display:flex;flex-direction:column;align-items:center;gap:10px}
   .l-cue span{width:1px;height:44px;background:linear-gradient(#9DB4DA,transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
   @keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
@@ -581,6 +583,7 @@
         <li><a href="#research">Research</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#beyond">Beyond code</a></li>
         <li><a href="#contact">Contact</a></li>
       </ol>
     </nav>
@@ -774,6 +777,15 @@
         <li><span class="ach-main"><b>Specialist</b> on <a href="https://codeforces.com/profile/AayushKumar_" target="_blank" rel="noopener">Codeforces</a>, with a peak rating of <b>1561</b></span><span class="y">2025</span></li>
         <li><span class="ach-main"><b>Rank 626</b> among 18,000+ participants in CodeFest’25 Prelims, by IICPC</span><span class="y">2025</span></li>
         <li><span class="ach-main"><b>Rank 782</b> in Codeforces Round 1034 (Div. 3) and <b>rank 1322</b> in Round 1033 (Div. 2) &amp; CodeNite 2025</span><span class="y">2025</span></li>
+      </ul>
+    </section>
+
+    <section id="beyond" class="fade">
+      <h2>Beyond code</h2>
+      <ul class="ach beyond">
+        <li><span class="ach-main"><b>Organiser, Public Relations</b>&nbsp;· Antaragni’25, IIT Kanpur<span class="sub">Led a 50+ member team running logistics for flagship events such as Kavi Sammelan and Classical Night, with 10,000+ footfall.</span></span><span class="y">2025–26</span></li>
+        <li><span class="ach-main"><b>Manager, Career Development Wing</b>&nbsp;· Academics and Career Council, IIT Kanpur<span class="sub">Ran a 25-member team with a ₹4 lakh+ budget, partnering with GeeksforGeeks, InterviewBuddy and CareerLauncher on mock interviews and DSA sessions for 1,200+ students.</span></span><span class="y">2025–26</span></li>
+        <li><span class="ach-main"><b>Secretary, Card and Board Games Club</b>&nbsp;· Games and Sports Council, IIT Kanpur<span class="sub">Organised 5+ games nights, a carrom tournament, and a Diwali game night with the Institute Counselling Service.</span></span><span class="y">2024–25</span></li>
       </ul>
     </section>
 
