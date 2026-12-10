@@ -148,8 +148,19 @@
   @keyframes fIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ .status-row{transition:none!important} }
   @media (prefers-reduced-motion:reduce){ .rows > li.f-in{animation:none} }
-  .item.flash > .row{animation:flash 1.6s var(--ease)}
-  @keyframes flash{0%,35%{background:var(--hover-bg);box-shadow:inset 0 0 0 1px var(--hover-line)}100%{background:transparent;box-shadow:none}}
+  /* the card a link lands on glows in the accent colour: it lights up, holds ~2s, then fades (3s in all) */
+  .item.flash > .row{animation:arrive 3s var(--ease) both;position:relative;z-index:1}
+  /* the glowing card never gets dimmed by hovering another card */
+  .rows .item.flash > .row{opacity:1!important}
+  .item.flash > .row .t{color:var(--hover-ink)}
+  @keyframes arrive{
+    0%{background:color-mix(in srgb,var(--accent) 0%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 0%,transparent),0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
+    12%,65%{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 0 0 0 2px var(--accent),0 0 22px 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+    100%{background:color-mix(in srgb,var(--accent) 0%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 0%,transparent),0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .item.flash > .row{animation:none;background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+  }
   /* rows */
   .rows{list-style:none;border-top:1px solid var(--line)}
   .rows > li{border-bottom:1px solid var(--line)}
@@ -1085,6 +1096,21 @@
   }
   if (pf) pf.addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyFilter(b.dataset.f); });
   // ---- every in-page link scrolls to its exact item ----
+  // ---- the card a link lands on glows once the page has finished gliding to it ----
+  function glow(el){
+    document.querySelectorAll('.item.flash').forEach(x => { if (x !== el) x.classList.remove('flash'); });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    clearTimeout(el._ft); el._ft = setTimeout(() => el.classList.remove('flash'), 3200);
+  }
+  function whenArrived(el, done){
+    let lastY = -1, still = 0; const t0 = performance.now();
+    (function check(){
+      const y = Math.round(window.scrollY), r = el.getBoundingClientRect();
+      if (y === lastY) still++; else { still = 0; lastY = y; }
+      if ((still >= 4 && r.top < window.innerHeight && r.bottom > 0) || performance.now() - t0 > 2500) return done();
+      requestAnimationFrame(check);
+    })();
+  }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented) return;
@@ -1095,9 +1121,7 @@
     if (target.classList.contains('f-out')) applyFilter('all');
     target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
     pinned = target.closest('main > section') || target; pinnedT = performance.now();
-    if (target.classList.contains('item')){
-      target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
-    }
+    if (target.classList.contains('item')) whenArrived(target, () => glow(target));
   });
 
   // ---- one photo, shown in both places ----
