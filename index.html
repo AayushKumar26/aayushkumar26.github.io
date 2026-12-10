@@ -254,8 +254,8 @@
   .edu .y{color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* enough room at the end so every section, Education included, can scroll to the top */
-  #contact{min-height:calc(100vh - 160px);display:flex;flex-direction:column}
-  #contact footer{margin-top:auto;padding-top:24px}
+  #contact{display:flex;flex-direction:column}
+  #contact footer{margin-top:clamp(56px,9vh,96px);padding-top:24px}
   #contact .contact-actions + .contact-links, #contact .contact-actions{flex:none}
   #contact footer{margin-bottom:0}
   .contact-line{font-family:var(--display);font-size:2.125rem;font-weight:500;line-height:1.3;letter-spacing:-.01em;max-width:26ch}
@@ -265,7 +265,7 @@
   button.quiet:hover,button.quiet:focus-visible{border-color:var(--hover-ink);color:var(--hover-ink);background:var(--hover-bg)}
   .contact-links{margin-top:20px;display:none}
 
-  footer{margin-top:96px;padding:28px 0 8px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted);
+  footer{margin-top:clamp(56px,9vh,96px);padding:28px 0 8px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted);
     display:flex;justify-content:center;text-align:center}
   .made{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0 6px}
   .made .aside{color:var(--muted);font-style:normal}
@@ -1094,7 +1094,7 @@
     e.preventDefault();
     if (target.classList.contains('f-out')) applyFilter('all');
     target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
-    pinned = target.closest('main > section') || target;
+    pinned = target.closest('main > section') || target; pinnedT = performance.now();
     if (target.classList.contains('item')){
       target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
     }
@@ -1125,7 +1125,7 @@
   const links = [...document.querySelectorAll('nav.index a')].filter(a => a.getAttribute('href').length > 1);
   const secs  = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const strip = document.querySelector('nav.index ol');
-  let last = '', pinned = null;
+  let last = '', pinned = null, pinnedT = 0;
   ['wheel','touchstart','keydown'].forEach(ev => window.addEventListener(ev, e => {
     if (ev === 'keydown' && !['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) return;
     pinned = null;
@@ -1138,12 +1138,13 @@
     // pick the last one whose heading is in the upper half of the screen
     const atBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) <= 4;
     if (atBottom){
-      for (const s of secs) if (s.getBoundingClientRect().top <= window.innerHeight * 0.5) cur = s.id;
+      for (const s of secs) if (s.getBoundingClientRect().top <= window.innerHeight * 0.85) cur = s.id;
     }
     // a section the visitor just clicked stays highlighted while it is on screen
     if (pinned){
       const r = pinned.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.75 && r.bottom > 0) cur = pinned.id; else pinned = null;
+      // stays pinned while the page is still gliding towards it, then while it is on screen
+      if (performance.now() - pinnedT < 1600 || (r.top < window.innerHeight && r.bottom > 0)) cur = pinned.id; else pinned = null;
     }
     if (cur !== last){
       last = cur;
